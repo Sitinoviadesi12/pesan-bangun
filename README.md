@@ -101,15 +101,6 @@ Saat ini terdapat 1 mitra toko bangunan lokal aktif:
 
 ---
 
-## Akun Login Demo
-
-| Peran | Email | Kata Sandi |
-| :--- | :--- | :--- |
-| **Mitra Pemilik Toko (TB Sinar Brayan SND)** | `mitra@sinarbrayansnd.test` | `password` |
-| **Admin Platform** | `admin@pesanbangun.test` | `password` |
-
----
-
 ## Pengujian Otomatis
 
 Menjalankan seluruh feature test menggunakan PHPUnit:

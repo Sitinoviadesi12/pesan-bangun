@@ -108,3 +108,10 @@ Menjalankan seluruh feature test menggunakan PHPUnit:
 ```bash
 php vendor/bin/phpunit
 ```
+
+---
+
+## Tim Pengembang
+
+- Siti Novia Desi
+- Putri Areka Sandra

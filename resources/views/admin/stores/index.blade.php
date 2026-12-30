@@ -32,7 +32,7 @@
                             <th class="px-5 py-3.5">Toko & Pemilik</th>
                             <th class="px-5 py-3.5">Kota & WA</th>
                             <th class="px-5 py-3.5">Produk</th>
-                            <th class="px-5 py-3.5">Status</th>
+                            <th class="px-5 py-3.5">Status & Langganan</th>
                             <th class="px-5 py-3.5 text-right">Aksi</th>
                         </tr>
                     </thead>
@@ -59,6 +59,13 @@
                                 <td class="px-5 py-3.5">
                                     <span class="inline-flex rounded-lg px-2.5 py-1 text-xs font-medium {{ $badgeClass }}">
                                         {{ $store->status_label }}
+                                    </span>
+                                    <span class="block mt-1 text-[11px] text-slate-500">
+                                        Aktivasi: {{ $store->hasPaidActivation() ? 'Lunas' : 'Belum' }} &bull;
+                                        Langganan: {{ $store->subscription_status_label }}
+                                        @if ($store->subscription_ends_at)
+                                            (s/d {{ $store->subscription_ends_at->format('d/m/Y') }})
+                                        @endif
                                     </span>
                                 </td>
                                 <td class="px-5 py-3.5 text-right">

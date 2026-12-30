@@ -4,12 +4,14 @@ use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
+use App\Http\Controllers\Admin\SubscriptionController as AdminSubscriptionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
 use App\Http\Controllers\Owner\ProductController as OwnerProductController;
 use App\Http\Controllers\Owner\StoreProfileController;
+use App\Http\Controllers\Owner\SubscriptionController as OwnerSubscriptionController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +46,8 @@ Route::middleware(['auth', 'role:store_owner'])
             ->parameters(['produk' => 'product'])
             ->except(['show'])
             ->names('products');
+        Route::get('/langganan', [OwnerSubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::post('/langganan', [OwnerSubscriptionController::class, 'store'])->name('subscriptions.store');
     });
 
 // Dashboard Admin Platform
@@ -71,4 +75,10 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::get('/pengguna', [AdminUserController::class, 'index'])->name('users.index');
         Route::patch('/pengguna/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle');
+        Route::delete('/pengguna/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+        Route::get('/langganan', [AdminSubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::post('/langganan', [AdminSubscriptionController::class, 'store'])->name('subscriptions.store');
+        Route::patch('/langganan/{subscription}/setujui', [AdminSubscriptionController::class, 'approve'])->name('subscriptions.approve');
+        Route::patch('/langganan/{subscription}/tolak', [AdminSubscriptionController::class, 'reject'])->name('subscriptions.reject');
     });

@@ -58,6 +58,11 @@
                         <i data-lucide="users" class="h-4 w-4"></i>
                         Data Pengguna
                     </a>
+                    <a href="{{ route('admin.subscriptions.index') }}"
+                       class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-medium transition {{ request()->routeIs('admin.subscriptions.*') ? 'bg-[#F59E0B] text-[#17365D] font-semibold' : 'text-slate-200 hover:bg-white/10' }}">
+                        <i data-lucide="credit-card" class="h-4 w-4"></i>
+                        Langganan Mitra
+                    </a>
                 @else
                     <a href="{{ route('owner.dashboard') }}"
                        class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-medium transition {{ request()->routeIs('owner.dashboard') ? 'bg-[#F59E0B] text-[#17365D] font-semibold' : 'text-slate-200 hover:bg-white/10' }}">
@@ -73,6 +78,11 @@
                        class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-medium transition {{ request()->routeIs('owner.products.*') ? 'bg-[#F59E0B] text-[#17365D] font-semibold' : 'text-slate-200 hover:bg-white/10' }}">
                         <i data-lucide="package" class="h-4 w-4"></i>
                         Produk Saya
+                    </a>
+                    <a href="{{ route('owner.subscriptions.index') }}"
+                       class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-medium transition {{ request()->routeIs('owner.subscriptions.*') ? 'bg-[#F59E0B] text-[#17365D] font-semibold' : 'text-slate-200 hover:bg-white/10' }}">
+                        <i data-lucide="credit-card" class="h-4 w-4"></i>
+                        Langganan
                     </a>
                 @endif
 
@@ -136,10 +146,12 @@
                     <a href="{{ route('admin.categories.index') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Kategori Produk</a>
                     <a href="{{ route('admin.products.index') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Seluruh Produk</a>
                     <a href="{{ route('admin.users.index') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Data Pengguna</a>
+                    <a href="{{ route('admin.subscriptions.index') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Langganan Mitra</a>
                 @else
                     <a href="{{ route('owner.dashboard') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Dashboard</a>
                     <a href="{{ route('owner.store.edit') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Profil Toko</a>
                     <a href="{{ route('owner.products.index') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Produk Saya</a>
+                    <a href="{{ route('owner.subscriptions.index') }}" class="block rounded-lg px-3 py-2 hover:bg-white/10">Langganan</a>
                 @endif
                 <form action="{{ route('logout') }}" method="POST" class="pt-2 border-t border-white/10">
                     @csrf

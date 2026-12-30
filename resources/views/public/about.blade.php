@@ -65,5 +65,39 @@
                 </ul>
             </div>
         </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">Skema Kemitraan Toko</span>
+                    <h2 class="text-xl font-bold text-[#17365D] dark:text-white mt-0.5">Biaya Aktivasi & Langganan Mitra</h2>
+                </div>
+                <a href="{{ route('register') }}"
+                   class="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-xs font-semibold text-[#17365D] hover:bg-[#fbbf24] transition shrink-0">
+                    Daftar Jadi Mitra
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800/70 p-5">
+                    <span class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Sekali Bayar di Awal</span>
+                    <p class="mt-1 text-lg font-bold text-[#17365D] dark:text-white">Biaya Aktivasi Toko</p>
+                    <p class="mt-2 text-2xl font-bold text-[#F59E0B]">Rp100.000</p>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Mencakup verifikasi data toko, aktivasi akun dashboard mitra, dan pembuatan halaman profil toko beserta tautan katalog.
+                    </p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800/70 p-5">
+                    <span class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Biaya Operasional Bulanan</span>
+                    <p class="mt-1 text-lg font-bold text-[#17365D] dark:text-white">Langganan Mitra Toko</p>
+                    <p class="mt-2 text-2xl font-bold text-[#F59E0B]">Rp150.000 <span class="text-sm font-medium text-slate-500 dark:text-slate-400">/ bulan</span></p>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Penayangan katalog produk aktif, pengelolaan stok & harga mandiri dari dashboard mitra, serta integrasi pesan langsung WhatsApp toko.
+                    </p>
+                </div>
+            </div>
+        </div>
     </section>
 @endsection

@@ -34,11 +34,16 @@
 
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Total Pengguna</span>
-                <i data-lucide="users" class="h-4 w-4 text-[#F59E0B]"></i>
+                <span class="text-xs font-medium text-slate-500">Langganan Mitra Aktif</span>
+                <i data-lucide="credit-card" class="h-4 w-4 text-[#F59E0B]"></i>
             </div>
-            <p class="mt-2 text-2xl font-bold text-[#17365D]">{{ $stats['total_users'] }}</p>
-            <p class="mt-1 text-xs text-slate-500">{{ $stats['store_owners'] }} pemilik toko mitra</p>
+            <p class="mt-2 text-2xl font-bold text-[#17365D]">{{ $stats['active_subscriptions'] }}</p>
+            <p class="mt-1 text-xs text-slate-500">
+                {{ $stats['pending_subscriptions'] }} tunggu verifikasi &bull; Total Rp {{ number_format($stats['subscription_revenue'], 0, ',', '.') }}
+            </p>
+            <a href="{{ route('admin.subscriptions.index') }}" class="mt-2 inline-block text-xs font-semibold text-[#17365D] hover:underline">
+                Kelola Langganan &rarr;
+            </a>
         </div>
     </div>
 

@@ -93,6 +93,18 @@ class AdminDashboardTest extends TestCase
             ->assertRedirect();
 
         $this->assertFalse($owner->fresh()->is_active);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.users.destroy', $admin))
+            ->assertSessionHas('error');
+
+        $this->actingAs($admin)
+            ->delete(route('admin.users.destroy', $owner))
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('users', ['id' => $owner->id]);
+        $this->assertDatabaseMissing('stores', ['id' => $store->id]);
     }
 
     public function test_admin_cannot_access_store_owner_routes(): void

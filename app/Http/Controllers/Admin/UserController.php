@@ -43,4 +43,20 @@ class UserController extends Controller
 
         return back()->with('success', "Akun {$user->name} berhasil {$statusLabel}.");
     }
+
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        if ($user->id === $request->user()->id) {
+            return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+        }
+
+        if ($user->store) {
+            $user->store->deleteUploadedAssets();
+        }
+
+        $name = $user->name;
+        $user->delete();
+
+        return back()->with('success', "Akun pengguna {$name} berhasil dihapus.");
+    }
 }

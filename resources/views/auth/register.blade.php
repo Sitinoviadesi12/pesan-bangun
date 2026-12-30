@@ -9,6 +9,12 @@
                 <span class="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">Kemitraan Toko Lokal</span>
                 <h1 class="text-2xl font-bold text-[#17365D] dark:text-white mt-1">Pendaftaran Mitra Toko Bangunan</h1>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Lengkapi data akun pemilik dan profil toko Anda. Toko akan tampil di halaman publik setelah disetujui admin.</p>
+
+                <div class="mt-4 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1">
+                    <p class="font-semibold text-[#17365D] dark:text-amber-300">Informasi Biaya Kemitraan:</p>
+                    <p>&bull; <strong>Biaya Aktivasi Toko:</strong> Rp100.000 (sekali bayar saat aktivasi awal)</p>
+                    <p>&bull; <strong>Biaya Langganan Bulanan:</strong> Rp150.000 / bulan (dapat diajukan &amp; diverifikasi lewat menu Langganan setelah login)</p>
+                </div>
             </div>
 
             <x-flash-message />

@@ -35,6 +35,8 @@ class Store extends Model
         'photo_path',
         'status',
         'approved_at',
+        'activation_paid_at',
+        'subscription_ends_at',
     ];
 
     /**
@@ -44,6 +46,8 @@ class Store extends Model
     {
         return [
             'approved_at' => 'datetime',
+            'activation_paid_at' => 'datetime',
+            'subscription_ends_at' => 'date',
         ];
     }
 
@@ -55,6 +59,39 @@ class Store extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(StoreSubscription::class)->latest('id');
+    }
+
+    public function hasPaidActivation(): bool
+    {
+        return $this->activation_paid_at !== null;
+    }
+
+    public function hasActiveSubscription(): bool
+    {
+        return $this->subscription_ends_at !== null
+            && $this->subscription_ends_at->greaterThanOrEqualTo(today());
+    }
+
+    public function getSubscriptionStatusLabelAttribute(): string
+    {
+        if ($this->hasActiveSubscription()) {
+            return 'Aktif';
+        }
+
+        if ($this->subscriptions()->where('status', StoreSubscription::STATUS_PENDING)->exists()) {
+            return 'Menunggu Verifikasi';
+        }
+
+        if ($this->subscription_ends_at !== null) {
+            return 'Berakhir';
+        }
+
+        return 'Belum Berlangganan';
     }
 
     public function scopeApproved(Builder $query): Builder
@@ -204,5 +241,20 @@ class Store extends Model
         }
 
         return Storage::url($path);
+    }
+
+    /**
+     * Delete uploaded files belonging to this store, its products, and subscription proofs.
+     */
+    public function deleteUploadedAssets(): void
+    {
+        $paths = collect([$this->logo_path, $this->photo_path])
+            ->merge($this->products()->pluck('image_path'))
+            ->merge($this->subscriptions()->pluck('payment_proof_path'))
+            ->filter(fn (?string $path): bool => $path !== null && $path !== '' && ! str_starts_with($path, 'images/'));
+
+        foreach ($paths as $path) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

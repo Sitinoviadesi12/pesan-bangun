@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\StoreSubscription;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -31,7 +32,7 @@ class DatabaseSeeder extends Seeder
         ])->delete();
 
         // 1. Akun Admin Platform
-        User::updateOrCreate(
+        $admin = User::updateOrCreate(
             ['email' => 'admin@pesanbangun.test'],
             [
                 'name' => 'Admin Pesan Bangun',
@@ -133,6 +134,19 @@ class DatabaseSeeder extends Seeder
                 'approved_at' => now(),
             ]
         );
+
+        if ($store->subscriptions()->doesntExist()) {
+            $initialSubscription = StoreSubscription::create([
+                'store_id' => $store->id,
+                'type' => StoreSubscription::TYPE_ACTIVATION_AND_MONTHLY,
+                'amount' => StoreSubscription::calculateAmount(StoreSubscription::TYPE_ACTIVATION_AND_MONTHLY, 1),
+                'duration_months' => 1,
+                'status' => StoreSubscription::STATUS_PENDING,
+                'payment_method' => 'Simulasi Demo Kemitraan',
+                'notes' => 'Data simulasi demo kemitraan — aktivasi Rp100.000 + langganan bulan pertama Rp150.000.',
+            ]);
+            $initialSubscription->activate($admin, 'Data simulasi demo kemitraan — aktivasi Rp100.000 + langganan bulan pertama Rp150.000.');
+        }
 
         // 4. Katalog Awal Material per Kategori (Data Simulasi Demo — bukan harga & stok resmi toko)
         $starterProducts = [

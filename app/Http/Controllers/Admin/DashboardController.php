@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\StoreSubscription;
 use App\Models\User;
 use Illuminate\View\View;
 
@@ -22,6 +23,9 @@ class DashboardController extends Controller
             'total_categories' => Category::count(),
             'total_users' => User::count(),
             'store_owners' => User::where('role', User::ROLE_STORE_OWNER)->count(),
+            'pending_subscriptions' => StoreSubscription::where('status', StoreSubscription::STATUS_PENDING)->count(),
+            'active_subscriptions' => Store::whereDate('subscription_ends_at', '>=', today())->count(),
+            'subscription_revenue' => (int) StoreSubscription::where('status', StoreSubscription::STATUS_ACTIVE)->sum('amount'),
         ];
 
         $pendingStores = Store::with('user')

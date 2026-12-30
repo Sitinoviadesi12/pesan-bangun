@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Store;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -121,19 +120,7 @@ class StoreController extends Controller
 
     public function destroy(Store $store): RedirectResponse
     {
-        if ($store->logo_path && ! str_starts_with($store->logo_path, 'images/')) {
-            Storage::disk('public')->delete($store->logo_path);
-        }
-
-        if ($store->photo_path && ! str_starts_with($store->photo_path, 'images/')) {
-            Storage::disk('public')->delete($store->photo_path);
-        }
-
-        foreach ($store->products as $product) {
-            if ($product->image_path && ! str_starts_with($product->image_path, 'images/')) {
-                Storage::disk('public')->delete($product->image_path);
-            }
-        }
+        $store->deleteUploadedAssets();
 
         $name = $store->name;
         $store->delete();

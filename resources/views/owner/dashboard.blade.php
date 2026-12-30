@@ -12,26 +12,6 @@
                 \App\Models\Store::STATUS_INACTIVE => ['bg-slate-100 border-slate-300 text-slate-700', 'Toko Anda saat ini dinonaktifkan sementara oleh admin.'],
                 default => ['bg-rose-50 border-rose-200 text-rose-800', 'Pendaftaran toko ditolak. Silakan perbarui profil toko atau hubungi admin.'],
             };
-
-            $pendingTasks = [];
-            if (! $store->hasWhatsapp()) {
-                $pendingTasks[] = 'Nomor WhatsApp toko belum diisi (tombol Pesan via WhatsApp masih nonaktif).';
-            }
-            if (! $store->photo_path) {
-                $pendingTasks[] = 'Foto depan toko belum diunggah.';
-            }
-            if (! $store->logo_path) {
-                $pendingTasks[] = 'Logo / foto profil toko belum diunggah.';
-            }
-            if (! $store->description) {
-                $pendingTasks[] = 'Deskripsi toko belum diisi.';
-            }
-            if ($stats['missing_price_products'] > 0) {
-                $pendingTasks[] = $stats['missing_price_products'].' produk belum memiliki harga dari pemilik toko.';
-            }
-            if (($stats['simulation_price_products'] ?? 0) > 0) {
-                $pendingTasks[] = $stats['simulation_price_products'].' produk masih menggunakan harga simulasi demo (perlu konfirmasi harga resmi toko).';
-            }
         @endphp
 
         <div class="mb-6 rounded-xl border px-4 py-3.5 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 {{ $statusAlert[0] }}">
@@ -49,20 +29,6 @@
                 </a>
             @endif
         </div>
-
-        @if (! empty($pendingTasks))
-            <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-                <div class="flex items-center gap-2 font-semibold mb-2">
-                    <i data-lucide="clipboard-list" class="h-4 w-4 text-[#F59E0B]"></i>
-                    <span>Kelengkapan Data yang Masih Diperlukan dari Pemilik Toko</span>
-                </div>
-                <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-amber-800">
-                    @foreach ($pendingTasks as $task)
-                        <li>{{ $task }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
     @endif
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -161,12 +127,28 @@
                         <span class="text-xs text-slate-500 block">Status</span>
                         <span class="font-medium text-[#17365D]">{{ $store->status_label }}</span>
                     </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Status Langganan</span>
+                        <span class="font-semibold {{ $store->hasActiveSubscription() ? 'text-emerald-700' : 'text-amber-700' }}">
+                            {{ $store->subscription_status_label }}
+                        </span>
+                        @if ($store->subscription_ends_at)
+                            <span class="block text-[11px] text-slate-500">Aktif s/d {{ $store->subscription_ends_at->format('d/m/Y') }}</span>
+                        @endif
+                    </div>
                 </div>
-                <a href="{{ route('owner.store.edit') }}"
-                   class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#17365D] px-4 py-2.5 text-xs font-semibold text-[#17365D] hover:bg-[#17365D] hover:text-white transition">
-                    <i data-lucide="settings" class="h-4 w-4"></i>
-                    Edit Profil & Nomor WhatsApp
-                </a>
+                <div class="mt-4 space-y-2">
+                    <a href="{{ route('owner.store.edit') }}"
+                       class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#17365D] px-4 py-2.5 text-xs font-semibold text-[#17365D] hover:bg-[#17365D] hover:text-white transition">
+                        <i data-lucide="settings" class="h-4 w-4"></i>
+                        Edit Profil & Nomor WhatsApp
+                    </a>
+                    <a href="{{ route('owner.subscriptions.index') }}"
+                       class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-xs font-semibold text-[#17365D] hover:bg-[#fbbf24] transition">
+                        <i data-lucide="credit-card" class="h-4 w-4"></i>
+                        Kelola Langganan Toko
+                    </a>
+                </div>
             @endif
         </div>
     </div>

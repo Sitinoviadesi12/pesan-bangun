@@ -236,9 +236,13 @@
             </div>
 
             <div class="mt-10 rounded-2xl bg-[#17365D] dark:bg-slate-900 dark:border dark:border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 text-white">
-                <div>
+                <div class="space-y-2">
                     <h3 class="text-xl font-bold">Punya Toko Bangunan Lokal?</h3>
-                    <p class="text-sm text-slate-300 mt-1">Daftarkan toko Anda gratis dan jangkau lebih banyak pelanggan melalui WhatsApp.</p>
+                    <p class="text-sm text-slate-300">
+                        Daftarkan toko Anda dan jangkau lebih banyak pelanggan melalui WhatsApp.
+                        <span class="font-semibold text-[#F59E0B]">Biaya aktivasi toko Rp100.000</span> dan
+                        <span class="font-semibold text-[#F59E0B]">langganan Rp150.000/bulan</span>.
+                    </p>
                 </div>
                 <a href="{{ route('register') }}"
                    class="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-5 py-3 text-sm font-semibold text-[#17365D] hover:bg-[#fbbf24] transition shrink-0">

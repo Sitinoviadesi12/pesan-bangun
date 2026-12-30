@@ -53,14 +53,26 @@
                             </td>
                             <td class="px-5 py-3.5 text-right">
                                 @if ($user->id !== auth()->id())
-                                    <form action="{{ route('admin.users.toggle', $user) }}" method="POST">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit"
-                                                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
-                                            {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                                        </button>
-                                    </form>
+                                    <div class="inline-flex items-center gap-2">
+                                        <form action="{{ route('admin.users.toggle', $user) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit"
+                                                    class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                                                {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                            </button>
+                                        </form>
+
+                                        <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
+                                              onsubmit="return confirm('Yakin ingin menghapus akun pengguna ini beserta toko terkaitnya?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    class="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </div>
                                 @else
                                     <span class="text-xs text-slate-400">Akun Anda</span>
                                 @endif
